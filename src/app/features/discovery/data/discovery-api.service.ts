@@ -34,6 +34,7 @@ import {
   StoryImprovementResponse,
 } from './story-improvement.models';
 import { StoryQualityResponse } from './story-quality.models';
+import { StoryConflictsResponse } from './story-conflicts.models';
 import { StorySourcesResponse } from './story-sources.models';
 
 /**
@@ -227,6 +228,18 @@ export class DiscoveryApiService {
   getStorySources(projectId: string, storyId: string): Observable<StorySourcesResponse> {
     return this.http.get<StorySourcesResponse>(
       `/api/projects/${projectId}/stories/${storyId}/sources`,
+    );
+  }
+
+  /**
+   * Compares a story with the up to 5 stories of the backlog most like it and says whether each duplicates,
+   * contradicts or complements it (POST /stories/{id}/conflicts, F3). Nothing is stored and nothing is blocked.
+   * Consumes the AI allowance when there is something to compare (402 AI_QUOTA_EXCEEDED when spent).
+   */
+  detectStoryConflicts(projectId: string, storyId: string): Observable<StoryConflictsResponse> {
+    return this.http.post<StoryConflictsResponse>(
+      `/api/projects/${projectId}/stories/${storyId}/conflicts`,
+      null,
     );
   }
 
