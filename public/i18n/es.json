@@ -1170,6 +1170,21 @@
     "moment": "Momento de la reunión: {{time}}",
     "notLocated": "No se ubicó en la transcripción"
   },
+  "requirementsDocument": {
+    "action": "Exportar documento",
+    "title": "Exportar documento de requisitos",
+    "description": "Descarga las historias aprobadas de este proyecto como un documento de requisitos: portada, contenido, restricciones, glosario y cada historia con sus criterios de aceptación y su puntaje de calidad.",
+    "format": "Formato",
+    "docx": "Word (.docx)",
+    "docxHint": "Editable, para ajustarlo antes de enviarlo.",
+    "pdf": "PDF",
+    "pdfHint": "Listo para compartir, el diseño no cambia.",
+    "sources": "Incluir el origen en la reunión",
+    "sourcesHint": "Agrega, a cada historia, las citas de la reunión de donde salió.",
+    "export": "Exportar",
+    "exporting": "Generando…",
+    "done": "Se descargó el documento."
+  },
   "storyForm": {
     "back": "Volver a historias",
     "createTitle": "Nueva historia",
@@ -2213,7 +2228,8 @@
     "PROJECT_SETUP_STEP_NOT_RETRIABLE": "Ese paso no falló, no hace falta reintentarlo.",
     "SETUP_STEP_FAILED": "Ocurrió un error inesperado. Inténtalo de nuevo.",
     "JIRA_LINK_FAILED": "Primero hay que vincular Jira.",
-    "IMPROVEMENT_PENDING_VALUES": "Quedan valores pendientes ([[ ]]) en la propuesta. Reemplázalos por valores reales antes de aplicarla."
+    "IMPROVEMENT_PENDING_VALUES": "Quedan valores pendientes ([[ ]]) en la propuesta. Reemplázalos por valores reales antes de aplicarla.",
+    "NO_APPROVED_STORIES": "Este proyecto aún no tiene historias aprobadas. Aprueba algunas historias para exportar el documento."
   },
   "share": {
     "action": "Compartir con el cliente",
