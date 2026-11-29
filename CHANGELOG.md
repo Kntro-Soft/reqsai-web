@@ -9,6 +9,9 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (Story conflicts — `feature/157-story-conflicts`, #157)
+- A "Posibles conflictos" section in the story detail with a "Revisar" button: the AI compares the story with the up to 5 stories of the backlog most like it. A duplicate or a contradiction is shown marked, with the story, a link to it, the sentence that says what clashes and the similarity; compatible related stories are listed below, and with nothing like the story, or no conflict among those compared, it says so. It only informs (approving stays possible) and nothing is stored, so the result is dropped when the story or its criteria change. With the AI allowance spent the section says so. The usage page names the new `STORY_CONFLICTS` feature. Texts in Spanish and English.
+
 ### Added (Improve a story with AI — `feature/142-improve-story-with-ai`, #142)
 - A "Mejorar con IA" button in the story quality card (members who can write stories, while some characteristic is unmet) asks the AI for an improved version of the story and opens a "Propuesta de mejora" dialog: the score before and the expected one, what was fixed, and each field (title, role, action, benefit and every criterion) side by side, before and after, with the changed ones highlighted.
 - The proposed text is editable. Values the AI could not know appear as `[[...]]` markers with a hint, and Apply stays disabled, with the reason, until every marker has a real value. Apply saves the story and updates the page and the quality card without reloading; Discard closes the dialog and changes nothing.
