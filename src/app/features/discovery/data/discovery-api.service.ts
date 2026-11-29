@@ -45,6 +45,7 @@ import {
 import { fallbackTestCasesFilename } from './test-cases';
 import { ExportTestCasesOptions, StoryTestCasesResponse } from './test-cases.models';
 import { StoryEstimateResponse } from './story-estimation.models';
+import { StoryConflictsResponse } from './story-conflicts.models';
 import { StorySourcesResponse } from './story-sources.models';
 
 /**
@@ -339,6 +340,18 @@ export class DiscoveryApiService {
   estimateStory(projectId: string, storyId: string): Observable<StoryEstimateResponse> {
     return this.http.post<StoryEstimateResponse>(
       `/api/projects/${projectId}/stories/${storyId}/estimate`,
+      null,
+    );
+  }
+
+  /**
+   * Compares a story with the up to 5 stories of the backlog most like it and says whether each duplicates,
+   * contradicts or complements it (POST /stories/{id}/conflicts, F3). Nothing is stored and nothing is blocked.
+   * Consumes the AI allowance when there is something to compare (402 AI_QUOTA_EXCEEDED when spent).
+   */
+  detectStoryConflicts(projectId: string, storyId: string): Observable<StoryConflictsResponse> {
+    return this.http.post<StoryConflictsResponse>(
+      `/api/projects/${projectId}/stories/${storyId}/conflicts`,
       null,
     );
   }

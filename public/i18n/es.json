@@ -210,7 +210,8 @@
       "DOCUMENT_CLASSIFICATION": "Documentos del cliente",
       "EMBEDDINGS": "Búsqueda por similitud",
       "OTHER": "Otros",
-      "STORY_ESTIMATION": "Estimaciones de historias"
+      "STORY_ESTIMATION": "Estimaciones de historias",
+      "STORY_CONFLICTS": "Conflictos entre historias"
     }
   },
   "userMenu": {
@@ -1186,6 +1187,24 @@
     "sessionGone": "Sesión eliminada",
     "moment": "Momento de la reunión: {{time}}",
     "notLocated": "No se ubicó en la transcripción"
+  },
+  "conflicts": {
+    "title": "Posibles conflictos",
+    "hint": "Compara esta historia con las 5 más parecidas del backlog para encontrar duplicados y contradicciones. Solo informa: aún puedes aprobarla.",
+    "review": "Revisar",
+    "reviewAgain": "Revisar de nuevo",
+    "noSimilar": "No se encontraron conflictos: el backlog no tiene historias parecidas a esta.",
+    "none": "No se encontraron conflictos. Se compararon {{count}} historias parecidas y ninguna duplica ni contradice a esta.",
+    "related": "Relacionadas y compatibles",
+    "unrelated": "{{count}} historias parecidas no tienen relación con esta.",
+    "similarity": "{{percent}} % de parecido",
+    "decision": "La decisión es tuya: resuelve el conflicto o aprueba la historia de todos modos.",
+    "relation": {
+      "DUPLICADA": "Duplicada",
+      "CONTRADICTORIA": "Contradictoria",
+      "COMPLEMENTARIA": "Complementaria",
+      "SIN_RELACION": "Sin relación"
+    }
   },
   "estimation": {
     "action": "Estimar con IA",

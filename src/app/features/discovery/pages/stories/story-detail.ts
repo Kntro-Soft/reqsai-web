@@ -66,6 +66,7 @@ import { ApplyStoryImprovementResponse } from '../../data/story-improvement.mode
 import { reviewTargets } from './story-review.helpers';
 import { OriginBadge, StoryStatusBadge } from '../../components/story-badges/story-badges';
 import { ClientFeedback } from '../../components/client-feedback/client-feedback';
+import { StoryConflicts } from '../../components/story-conflicts/story-conflicts';
 import { StoryEstimation } from '../../components/story-estimation/story-estimation';
 import { StoryQuality } from '../../components/story-quality/story-quality';
 import { StoryTestCases } from '../../components/story-test-cases/story-test-cases';
@@ -95,6 +96,7 @@ import { StorySources } from '../../components/story-sources/story-sources';
     StoryStatusBadge,
     ClientFeedback,
     StoryQuality,
+    StoryConflicts,
     StoryEstimation,
     StorySources,
     StoryTestCases,
@@ -338,6 +340,13 @@ import { StorySources } from '../../components/story-sources/story-sources';
           [refreshKey]="qualityVersion()"
           [story]="story()"
           (improved)="onImproved($event)"
+        />
+
+        <!-- Duplicates and contradictions with the stories most like this one (F3). -->
+        <app-story-conflicts
+          [projectId]="projectId()"
+          [storyId]="storyId()"
+          [refreshKey]="qualityVersion()"
         />
 
         <!-- Core fields: the story as its sentence, one full-width line per part. -->
