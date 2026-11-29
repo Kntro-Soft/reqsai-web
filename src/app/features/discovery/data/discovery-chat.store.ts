@@ -561,6 +561,11 @@ export class DiscoveryChatStore {
     this.verifyTimers.delete(suggestionId);
   }
 
+  /** Adds suggestions raised outside the realtime topic (a story generated from a coverage gap) to the queue. */
+  enqueueSuggestions(suggestions: SuggestionResponse[]): void {
+    this._queue.update((queue) => suggestions.reduce(addToQueue, [...queue]));
+  }
+
   /** Drops a suggestion someone else already resolved (409) without feed changes. */
   removeQueued(suggestionId: string): void {
     this._queue.update((queue) => removeFromQueue(queue, suggestionId));

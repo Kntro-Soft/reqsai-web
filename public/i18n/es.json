@@ -1158,6 +1158,22 @@
     "emptyRecord": "Grabar una sesión",
     "colQuality": "Calidad"
   },
+  "coverage": {
+    "title": "Cobertura de la reunión",
+    "hint": "Estos fragmentos se dijeron en la reunión y ninguna historia los cubre. Genera una historia en borrador o revisa la transcripción.",
+    "summary": "{{covered}} de {{total}} fragmentos relevantes están cubiertos por una historia.",
+    "nothingRelevant": "No hay nada relevante que medir en esta reunión.",
+    "complete": "Todos los fragmentos relevantes de esta reunión están cubiertos por una historia.",
+    "notFinished": "La sesión debe terminar antes de revisar su cobertura.",
+    "loadError": "No se pudo cargar la cobertura.",
+    "generate": "Generar historia",
+    "viewInTranscript": "Ver en la transcripción",
+    "generated": "Historias en borrador agregadas a la cola de revisión: {{count}}.",
+    "alreadyCovered": "El backlog o una sugerencia pendiente ya cubre este fragmento.",
+    "open": "Cobertura",
+    "openAria": "Ver qué de esta reunión no cubre ninguna historia",
+    "pickSession": "Abre la cobertura de una sesión terminada desde su encabezado."
+  },
   "storySources": {
     "action": "Ver origen",
     "title": "Origen de la historia",
@@ -1890,7 +1906,8 @@
       "infoArchitecture": "Arquitectura",
       "infoStack": "Tecnologías",
       "edit": "Editar",
-      "openStory": "Abrir historia"
+      "openStory": "Abrir historia",
+      "coverage": "Cobertura"
     },
     "status": {
       "DRAFT": "Borrador",
@@ -2229,6 +2246,8 @@
     "SETUP_STEP_FAILED": "Ocurrió un error inesperado. Inténtalo de nuevo.",
     "JIRA_LINK_FAILED": "Primero hay que vincular Jira.",
     "IMPROVEMENT_PENDING_VALUES": "Quedan valores pendientes ([[ ]]) en la propuesta. Reemplázalos por valores reales antes de aplicarla.",
+    "SESSION_NOT_FINISHED": "La sesión aún no terminó. Detén la grabación primero.",
+    "TRANSCRIPT_SEGMENT_NOT_FOUND": "Ese fragmento de la transcripción ya no existe.",
     "NO_APPROVED_STORIES": "Este proyecto aún no tiene historias aprobadas. Aprueba algunas historias para exportar el documento."
   },
   "share": {

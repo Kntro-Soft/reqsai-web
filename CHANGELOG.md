@@ -9,6 +9,9 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (Session coverage — `feature/149-session-coverage-tab`, #149)
+- A "Cobertura" button in the header of every finished session (stopped, completed or failed) opens a new "Cobertura" tab in the side panel: a bar with the percentage of the meeting that stories cover, and the list of relevant fragments no story covers, each with its minute, speaker, a link to its place in the transcript and, for members who can run sessions, a "Generar historia" button. The draft stories it raises arrive as pending suggestions in the decision queue; when the backlog already covers the fragment it says so. A session still being captured answers that it must finish first. Texts in Spanish and English.
+
 ### Added (Requirements document — `feature/151-export-requirements-document`, #151)
 - An "Exportar documento" button on the Stories page (members who can read stories) opens a dialog to download the approved stories as a requirements document: Word or PDF, with an option to include the quotes of the meeting each story comes from. The document is written in the language of the interface. The button shows a spinner while the file is made; on success the browser downloads it, and a project without approved stories (or any other failure) is explained in the dialog without downloading anything. Texts in Spanish and English.
 
