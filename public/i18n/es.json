@@ -211,7 +211,8 @@
       "EMBEDDINGS": "Búsqueda por similitud",
       "OTHER": "Otros",
       "STORY_ESTIMATION": "Estimaciones de historias",
-      "STORY_CONFLICTS": "Conflictos entre historias"
+      "STORY_CONFLICTS": "Conflictos entre historias",
+      "SESSION_FOLLOW_UP": "Seguimientos de reunión"
     }
   },
   "userMenu": {
@@ -1159,6 +1160,20 @@
     "sortedBy": "Ordenadas por: {{sort}}",
     "emptyRecord": "Grabar una sesión",
     "colQuality": "Calidad"
+  },
+  "followUp": {
+    "open": "Seguimiento",
+    "openAria": "Escribir el seguimiento de esta reunión para el cliente",
+    "title": "Seguimiento de la reunión",
+    "hint": "Un borrador escrito a partir de la transcripción: edítalo antes de enviarlo. Desde aquí no se envía nada.",
+    "textLabel": "Texto del seguimiento",
+    "sources": "De dónde sale cada punto ({{count}})",
+    "regenerate": "Generar de nuevo",
+    "copy": "Copiar",
+    "download": "Descargar .md",
+    "copied": "Seguimiento copiado.",
+    "copyFailed": "No se pudo copiar el seguimiento.",
+    "downloaded": "Seguimiento descargado."
   },
   "coverage": {
     "title": "Cobertura de la reunión",
@@ -2319,7 +2334,8 @@
     "SESSION_NOT_FINISHED": "La sesión aún no terminó. Detén la grabación primero.",
     "TRANSCRIPT_SEGMENT_NOT_FOUND": "Ese fragmento de la transcripción ya no existe.",
     "NO_APPROVED_STORIES": "Este proyecto aún no tiene historias aprobadas. Aprueba algunas historias para exportar el documento.",
-    "STORY_WITHOUT_CRITERIA": "Ninguna historia tiene criterios de aceptación aún. Agrega criterios primero para obtener casos de prueba."
+    "STORY_WITHOUT_CRITERIA": "Ninguna historia tiene criterios de aceptación aún. Agrega criterios primero para obtener casos de prueba.",
+    "SESSION_WITHOUT_CONTENT": "Esta sesión aún no tiene transcripción, así que no hay nada que resumir."
   },
   "share": {
     "action": "Compartir con el cliente",

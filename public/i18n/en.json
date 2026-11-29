@@ -211,7 +211,8 @@
       "EMBEDDINGS": "Similarity search",
       "OTHER": "Other",
       "STORY_ESTIMATION": "Story estimates",
-      "STORY_CONFLICTS": "Story conflicts"
+      "STORY_CONFLICTS": "Story conflicts",
+      "SESSION_FOLLOW_UP": "Meeting follow-ups"
     }
   },
   "userMenu": {
@@ -1159,6 +1160,20 @@
     "sortedBy": "Sorted by: {{sort}}",
     "emptyRecord": "Record a session",
     "colQuality": "Quality"
+  },
+  "followUp": {
+    "open": "Follow-up",
+    "openAria": "Write the follow-up of this meeting for the client",
+    "title": "Meeting follow-up",
+    "hint": "A draft written from the transcript: edit it before you send it. Nothing is sent from here.",
+    "textLabel": "Follow-up text",
+    "sources": "Where each point comes from ({{count}})",
+    "regenerate": "Write again",
+    "copy": "Copy",
+    "download": "Download .md",
+    "copied": "Follow-up copied.",
+    "copyFailed": "The follow-up could not be copied.",
+    "downloaded": "Follow-up downloaded."
   },
   "coverage": {
     "title": "Meeting coverage",
@@ -2319,7 +2334,8 @@
     "SESSION_NOT_FINISHED": "The session has not finished yet. Stop it first.",
     "TRANSCRIPT_SEGMENT_NOT_FOUND": "That fragment of the transcript no longer exists.",
     "NO_APPROVED_STORIES": "This project has no approved stories yet. Approve some stories to export the document.",
-    "STORY_WITHOUT_CRITERIA": "No story has acceptance criteria yet. Add criteria first to get test cases."
+    "STORY_WITHOUT_CRITERIA": "No story has acceptance criteria yet. Add criteria first to get test cases.",
+    "SESSION_WITHOUT_CONTENT": "This session has no transcript yet, so there is nothing to summarize."
   },
   "share": {
     "action": "Share with client",
