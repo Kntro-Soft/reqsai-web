@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, catchError, map } from 'rxjs';
 import {
   AcceptSuggestionRequest,
   AcceptanceCriterionRequest,
@@ -35,6 +35,9 @@ import {
 } from './story-improvement.models';
 import { StoryQualityResponse } from './story-quality.models';
 import { StorySourcesResponse } from './story-sources.models';
+import { DownloadedFile, filenameFromDisposition, readBlobError } from './file-download';
+import { fallbackTestCasesFilename } from './test-cases';
+import { ExportTestCasesOptions, StoryTestCasesResponse } from './test-cases.models';
 
 /**
  * Builds the query params for the project backlog list endpoint from the optional
@@ -228,6 +231,42 @@ export class DiscoveryApiService {
     return this.http.get<StorySourcesResponse>(
       `/api/projects/${projectId}/stories/${storyId}/sources`,
     );
+  }
+
+  /**
+   * The test cases derived from the acceptance criteria of a story, one per criterion
+   * (GET /stories/{id}/test-cases, F6). A story without criteria answers 422 STORY_WITHOUT_CRITERIA.
+   */
+  getStoryTestCases(projectId: string, storyId: string): Observable<StoryTestCasesResponse> {
+    return this.http.get<StoryTestCasesResponse>(
+      `/api/projects/${projectId}/stories/${storyId}/test-cases`,
+    );
+  }
+
+  /**
+   * The test cases of the project's stories as a CSV or Markdown file (GET /projects/{id}/test-cases, F6),
+   * of the approved stories or all of them. With no story with criteria it answers 422 STORY_WITHOUT_CRITERIA,
+   * read back from the blob so the usual error messages apply.
+   */
+  exportTestCases(projectId: string, options: ExportTestCasesOptions): Observable<DownloadedFile> {
+    const params: Record<string, string> = { format: options.format, language: options.language };
+    if (options.scope === 'APPROVED') params['status'] = 'APPROVED';
+    return this.http
+      .get(`/api/projects/${projectId}/test-cases`, {
+        params,
+        responseType: 'blob',
+        observe: 'response',
+      })
+      .pipe(
+        map((response) => ({
+          blob: response.body as Blob,
+          filename: filenameFromDisposition(
+            response.headers.get('Content-Disposition'),
+            fallbackTestCasesFilename(options.format),
+          ),
+        })),
+        catchError((err: unknown) => readBlobError(err)),
+      );
   }
 
   /**
