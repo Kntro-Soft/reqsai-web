@@ -34,6 +34,7 @@ import {
   StoryImprovementResponse,
 } from './story-improvement.models';
 import { StoryQualityResponse } from './story-quality.models';
+import { SessionFollowUpResponse } from './session-follow-up.models';
 import { StorySourcesResponse } from './story-sources.models';
 
 /**
@@ -227,6 +228,18 @@ export class DiscoveryApiService {
   getStorySources(projectId: string, storyId: string): Observable<StorySourcesResponse> {
     return this.http.get<StorySourcesResponse>(
       `/api/projects/${projectId}/stories/${storyId}/sources`,
+    );
+  }
+
+  /**
+   * The follow-up of a meeting the AI wrote: a summary, the decisions and the open questions for the client, in
+   * the language of the session (POST /sessions/{id}/follow-up, F5). Nothing is stored or sent. A session without
+   * a transcript answers 422 SESSION_WITHOUT_CONTENT; consumes the AI allowance (402 AI_QUOTA_EXCEEDED when spent).
+   */
+  getSessionFollowUp(projectId: string, sessionId: string): Observable<SessionFollowUpResponse> {
+    return this.http.post<SessionFollowUpResponse>(
+      `/api/projects/${projectId}/sessions/${sessionId}/follow-up`,
+      null,
     );
   }
 
