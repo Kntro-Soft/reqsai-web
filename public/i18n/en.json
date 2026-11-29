@@ -209,7 +209,8 @@
       "PROJECT_SETUP": "Project setup",
       "DOCUMENT_CLASSIFICATION": "Client documents",
       "EMBEDDINGS": "Similarity search",
-      "OTHER": "Other"
+      "OTHER": "Other",
+      "STORY_CONFLICTS": "Story conflicts"
     }
   },
   "userMenu": {
@@ -1169,6 +1170,24 @@
     "sessionGone": "Deleted session",
     "moment": "Moment of the meeting: {{time}}",
     "notLocated": "Not located in the transcript"
+  },
+  "conflicts": {
+    "title": "Possible conflicts",
+    "hint": "Compares this story with the 5 most similar ones in the backlog to find duplicates and contradictions. It only informs: you can still approve it.",
+    "review": "Review",
+    "reviewAgain": "Review again",
+    "noSimilar": "No conflicts found: the backlog has no stories similar to this one.",
+    "none": "No conflicts found. {{count}} similar stories were compared and none duplicates or contradicts this one.",
+    "related": "Related and compatible",
+    "unrelated": "{{count}} similar stories have no relation to this one.",
+    "similarity": "{{percent}} % similar",
+    "decision": "The decision is yours: resolve the conflict, or approve the story anyway.",
+    "relation": {
+      "DUPLICADA": "Duplicate",
+      "CONTRADICTORIA": "Contradictory",
+      "COMPLEMENTARIA": "Complementary",
+      "SIN_RELACION": "No relation"
+    }
   },
   "storyForm": {
     "back": "Back to stories",
