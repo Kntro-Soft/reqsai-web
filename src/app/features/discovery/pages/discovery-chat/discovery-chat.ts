@@ -38,6 +38,7 @@ import {
   lucideSendHorizontal,
   lucideSparkles,
   lucideTriangleAlert,
+  lucideChartPie,
   lucideUsers,
   lucideX,
 } from '@ng-icons/lucide';
@@ -88,7 +89,8 @@ import { RecordingConsent } from '../../components/recording-consent/recording-c
 import { UploadRecording } from '../../components/upload-recording/upload-recording';
 import { CaptureMenu } from '../../components/capture-menu/capture-menu';
 import { ShareLinks } from '../../components/share-links/share-links';
-import { SidePanel } from '../../components/side-panel/side-panel';
+import { CoverageRequest, SidePanel } from '../../components/side-panel/side-panel';
+import { isCoverageAvailable } from '../../data/session-coverage';
 import { Select, SelectOption } from '../../../../shared/components/select/select';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { DISCOVERY_LANGUAGES } from '../../data/discovery-languages';
@@ -159,6 +161,7 @@ import { HlmButton, HlmIcon, HlmSpinner } from '../../../../shared/ui';
       lucideSendHorizontal,
       lucideSparkles,
       lucideTriangleAlert,
+      lucideChartPie,
       lucideUsers,
       lucideX,
     }),
@@ -457,6 +460,21 @@ import { HlmButton, HlmIcon, HlmSpinner } from '../../../../shared/ui';
                               }}</span>
                             </button>
                           </div>
+                        }
+                        @if (coverageAvailable(block.session.status)) {
+                          <!-- What of the meeting no story covers (F4). -->
+                          <button
+                            type="button"
+                            class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs font-medium text-primary transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none max-sm:w-8 max-sm:px-0"
+                            [class.ml-auto]="block.speakerList.length === 0"
+                            (click)="openCoverage(block.session.id)"
+                            [attr.aria-label]="'coverage.openAria' | transloco"
+                            [title]="'coverage.openAria' | transloco"
+                            data-testid="coverage-open"
+                          >
+                            <hlm-icon name="lucideChartPie" size="14px" />
+                            <span class="max-sm:hidden">{{ 'coverage.open' | transloco }}</span>
+                          </button>
                         }
                       </div>
 
@@ -985,6 +1003,8 @@ import { HlmButton, HlmIcon, HlmSpinner } from '../../../../shared/ui';
             [projectId]="projectId()"
             [(open)]="panelOpen"
             [(focusStoryId)]="focusStoryId"
+            [(coverageRequest)]="coverageRequest"
+            [canGenerate]="canRecord()"
           />
         </aside>
       }
@@ -1283,6 +1303,9 @@ export class DiscoveryChat implements OnInit {
       window.matchMedia('(min-width: 768px)').matches,
   );
   protected readonly focusStoryId = signal<string | null>(null);
+  /** The session whose coverage the side panel shows (F4). */
+  protected readonly coverageRequest = signal<CoverageRequest | null>(null);
+  protected readonly coverageAvailable = isCoverageAvailable;
   /** The review tray's minimized state (two-way bound with the decision queue). */
   protected readonly queueCollapsed = signal(false);
   /** True while the feed is scrolled to (or near) the bottom — drives auto-stick and the jump button. */
@@ -1882,6 +1905,12 @@ export class DiscoveryChat implements OnInit {
       return;
     }
     this.toast.error(messageForError(err, this.transloco));
+  }
+
+  /** Opens the side panel on the Coverage tab for a finished session. */
+  protected openCoverage(sessionId: string): void {
+    this.panelOpen.set(true);
+    this.coverageRequest.set({ sessionId, at: Date.now() });
   }
 
   protected focusStory(storyId: string): void {
