@@ -34,6 +34,7 @@ import {
   StoryImprovementResponse,
 } from './story-improvement.models';
 import { StoryQualityResponse } from './story-quality.models';
+import { StoryEstimateResponse } from './story-estimation.models';
 import { StorySourcesResponse } from './story-sources.models';
 
 /**
@@ -227,6 +228,18 @@ export class DiscoveryApiService {
   getStorySources(projectId: string, storyId: string): Observable<StorySourcesResponse> {
     return this.http.get<StorySourcesResponse>(
       `/api/projects/${projectId}/stories/${storyId}/sources`,
+    );
+  }
+
+  /**
+   * The story points the AI suggests for a story, with the reason and the similar estimated stories it was
+   * calibrated against (POST /stories/{id}/estimate, F2). Nothing is stored: the story keeps its points until
+   * the analyst applies the value. Consumes the AI allowance (402 AI_QUOTA_EXCEEDED when spent).
+   */
+  estimateStory(projectId: string, storyId: string): Observable<StoryEstimateResponse> {
+    return this.http.post<StoryEstimateResponse>(
+      `/api/projects/${projectId}/stories/${storyId}/estimate`,
+      null,
     );
   }
 

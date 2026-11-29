@@ -209,7 +209,8 @@
       "PROJECT_SETUP": "Creación de proyectos",
       "DOCUMENT_CLASSIFICATION": "Documentos del cliente",
       "EMBEDDINGS": "Búsqueda por similitud",
-      "OTHER": "Otros"
+      "OTHER": "Otros",
+      "STORY_ESTIMATION": "Estimaciones de historias"
     }
   },
   "userMenu": {
@@ -1169,6 +1170,26 @@
     "sessionGone": "Sesión eliminada",
     "moment": "Momento de la reunión: {{time}}",
     "notLocated": "No se ubicó en la transcripción"
+  },
+  "estimation": {
+    "action": "Estimar con IA",
+    "title": "Estimación sugerida",
+    "points": "{{n}} pts",
+    "current": "Ahora: {{n}} pts",
+    "confidence": {
+      "LOW": "Confianza baja",
+      "MEDIUM": "Confianza media",
+      "HIGH": "Confianza alta"
+    },
+    "lowNoReferences": "Confianza baja: el proyecto aún no tiene historias parecidas con puntos, así que esta estimación se basa solo en la historia.",
+    "lowConfidence": "Confianza baja: toma este valor con cautela y contrástalo con las referencias del equipo.",
+    "split": "Esta historia es grande (13 puntos o más). Considera dividirla en historias más pequeñas antes de planificarla.",
+    "references": "Historias parecidas ya estimadas",
+    "noReferences": "Ninguna: el proyecto aún no tiene historias parecidas con puntos.",
+    "teamDecides": "Es solo una sugerencia: el equipo decide el valor, como en el Planning Poker. La historia no cambia hasta que la apliques.",
+    "apply": "Aplicar {{n}} pts",
+    "discard": "Descartar",
+    "applied": "La historia ahora tiene {{n}} puntos."
   },
   "storyForm": {
     "back": "Volver a historias",

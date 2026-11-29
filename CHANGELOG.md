@@ -9,6 +9,9 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (Estimate with AI — `feature/155-estimate-with-ai`, #155)
+- An "Estimar con IA" button next to the points of a story (members who can write stories) asks the AI for a suggested value of the team's scale (1, 2, 3, 5, 8, 13, 21) and shows it with its reason, the confidence and the similar stories already estimated that it was calibrated against. With no references it warns that the confidence is low; from 13 points it recommends splitting the story. "Aplicar" saves that value as a normal edit of the story (the other fields as they are stored, so unsaved edits are kept) and refreshes the quality; "Descartar" leaves the story as it was. With the AI allowance spent the dialog says so. The usage page names the new `STORY_ESTIMATION` feature. Texts in Spanish and English.
+
 ### Added (Improve a story with AI — `feature/142-improve-story-with-ai`, #142)
 - A "Mejorar con IA" button in the story quality card (members who can write stories, while some characteristic is unmet) asks the AI for an improved version of the story and opens a "Propuesta de mejora" dialog: the score before and the expected one, what was fixed, and each field (title, role, action, benefit and every criterion) side by side, before and after, with the changed ones highlighted.
 - The proposed text is editable. Values the AI could not know appear as `[[...]]` markers with a hint, and Apply stays disabled, with the reason, until every marker has a real value. Apply saves the story and updates the page and the quality card without reloading; Discard closes the dialog and changes nothing.
