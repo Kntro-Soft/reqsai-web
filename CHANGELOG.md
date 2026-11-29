@@ -9,6 +9,9 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (Session coverage — `feature/149-session-coverage-tab`, #149)
+- A "Cobertura" button in the header of every finished session (stopped, completed or failed) opens a new "Cobertura" tab in the side panel: a bar with the percentage of the meeting that stories cover, and the list of relevant fragments no story covers, each with its minute, speaker, a link to its place in the transcript and, for members who can run sessions, a "Generar historia" button. The draft stories it raises arrive as pending suggestions in the decision queue; when the backlog already covers the fragment it says so. A session still being captured answers that it must finish first. Texts in Spanish and English.
+
 ### Added (Improve a story with AI — `feature/142-improve-story-with-ai`, #142)
 - A "Mejorar con IA" button in the story quality card (members who can write stories, while some characteristic is unmet) asks the AI for an improved version of the story and opens a "Propuesta de mejora" dialog: the score before and the expected one, what was fixed, and each field (title, role, action, benefit and every criterion) side by side, before and after, with the changed ones highlighted.
 - The proposed text is editable. Values the AI could not know appear as `[[...]]` markers with a hint, and Apply stays disabled, with the reason, until every marker has a real value. Apply saves the story and updates the page and the quality card without reloading; Discard closes the dialog and changes nothing.
