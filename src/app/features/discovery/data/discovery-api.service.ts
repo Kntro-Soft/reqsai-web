@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, catchError, map } from 'rxjs';
 import {
   AcceptSuggestionRequest,
   AcceptanceCriterionRequest,
@@ -34,6 +34,8 @@ import {
   StoryImprovementResponse,
 } from './story-improvement.models';
 import { StoryQualityResponse } from './story-quality.models';
+import { DownloadedDocument, RequirementsDocumentOptions } from './requirements-document.models';
+import { documentFilename, readBlobError } from './requirements-document';
 import { StorySourcesResponse } from './story-sources.models';
 
 /**
@@ -228,6 +230,34 @@ export class DiscoveryApiService {
     return this.http.get<StorySourcesResponse>(
       `/api/projects/${projectId}/stories/${storyId}/sources`,
     );
+  }
+
+  /**
+   * The approved stories of the project as a requirements document in Word or PDF
+   * (GET /projects/{id}/requirements-document, F1). Answers the file; a project without approved stories answers
+   * 422 NO_APPROVED_STORIES, read back from the blob so the usual error messages apply.
+   */
+  exportRequirementsDocument(
+    projectId: string,
+    options: RequirementsDocumentOptions,
+  ): Observable<DownloadedDocument> {
+    return this.http
+      .get(`/api/projects/${projectId}/requirements-document`, {
+        params: {
+          format: options.format,
+          includeSources: options.includeSources,
+          language: options.language,
+        },
+        responseType: 'blob',
+        observe: 'response',
+      })
+      .pipe(
+        map((response) => ({
+          blob: response.body as Blob,
+          filename: documentFilename(response.headers.get('Content-Disposition'), options.format),
+        })),
+        catchError((err: unknown) => readBlobError(err)),
+      );
   }
 
   /**
