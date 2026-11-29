@@ -34,6 +34,7 @@ import {
   StoryImprovementResponse,
 } from './story-improvement.models';
 import { StoryQualityResponse } from './story-quality.models';
+import { SessionCoverageResponse } from './session-coverage.models';
 import { StorySourcesResponse } from './story-sources.models';
 
 /**
@@ -227,6 +228,32 @@ export class DiscoveryApiService {
   getStorySources(projectId: string, storyId: string): Observable<StorySourcesResponse> {
     return this.http.get<StorySourcesResponse>(
       `/api/projects/${projectId}/stories/${storyId}/sources`,
+    );
+  }
+
+  /**
+   * What of a finished meeting no story covers: the covered share and the relevant segments without a
+   * story (GET /sessions/{id}/coverage, F4). A session still being captured answers 422 SESSION_NOT_FINISHED.
+   */
+  getSessionCoverage(projectId: string, sessionId: string): Observable<SessionCoverageResponse> {
+    return this.http.get<SessionCoverageResponse>(
+      `/api/projects/${projectId}/sessions/${sessionId}/coverage`,
+    );
+  }
+
+  /**
+   * Asks the AI for a draft story from one uncovered segment (POST /sessions/{id}/coverage/segments/{n}/story).
+   * The suggestions come back pending in the session's review tray; an empty list means the backlog already
+   * covers it. Consumes the AI allowance (402 AI_QUOTA_EXCEEDED when spent).
+   */
+  generateStoryFromSegment(
+    projectId: string,
+    sessionId: string,
+    sequence: number,
+  ): Observable<SuggestionResponse[]> {
+    return this.http.post<SuggestionResponse[]>(
+      `/api/projects/${projectId}/sessions/${sessionId}/coverage/segments/${sequence}/story`,
+      null,
     );
   }
 
