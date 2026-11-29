@@ -9,6 +9,9 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (Requirements document — `feature/151-export-requirements-document`, #151)
+- An "Exportar documento" button on the Stories page (members who can read stories) opens a dialog to download the approved stories as a requirements document: Word or PDF, with an option to include the quotes of the meeting each story comes from. The document is written in the language of the interface. The button shows a spinner while the file is made; on success the browser downloads it, and a project without approved stories (or any other failure) is explained in the dialog without downloading anything. Texts in Spanish and English.
+
 ### Added (Improve a story with AI — `feature/142-improve-story-with-ai`, #142)
 - A "Mejorar con IA" button in the story quality card (members who can write stories, while some characteristic is unmet) asks the AI for an improved version of the story and opens a "Propuesta de mejora" dialog: the score before and the expected one, what was fixed, and each field (title, role, action, benefit and every criterion) side by side, before and after, with the changed ones highlighted.
 - The proposed text is editable. Values the AI could not know appear as `[[...]]` markers with a hint, and Apply stays disabled, with the reason, until every marker has a real value. Apply saves the story and updates the page and the quality card without reloading; Discard closes the dialog and changes nothing.
