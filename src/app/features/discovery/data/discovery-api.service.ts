@@ -37,6 +37,13 @@ import { StoryQualityResponse } from './story-quality.models';
 import { DownloadedDocument, RequirementsDocumentOptions } from './requirements-document.models';
 import { documentFilename, readBlobError } from './requirements-document';
 import { SessionCoverageResponse } from './session-coverage.models';
+import {
+  DownloadedFile,
+  filenameFromDisposition,
+  readBlobError as readFileBlobError,
+} from './file-download';
+import { fallbackTestCasesFilename } from './test-cases';
+import { ExportTestCasesOptions, StoryTestCasesResponse } from './test-cases.models';
 import { StorySourcesResponse } from './story-sources.models';
 
 /**
@@ -285,6 +292,42 @@ export class DiscoveryApiService {
       `/api/projects/${projectId}/sessions/${sessionId}/coverage/segments/${sequence}/story`,
       null,
     );
+  }
+
+  /**
+   * The test cases derived from the acceptance criteria of a story, one per criterion
+   * (GET /stories/{id}/test-cases, F6). A story without criteria answers 422 STORY_WITHOUT_CRITERIA.
+   */
+  getStoryTestCases(projectId: string, storyId: string): Observable<StoryTestCasesResponse> {
+    return this.http.get<StoryTestCasesResponse>(
+      `/api/projects/${projectId}/stories/${storyId}/test-cases`,
+    );
+  }
+
+  /**
+   * The test cases of the project's stories as a CSV or Markdown file (GET /projects/{id}/test-cases, F6),
+   * of the approved stories or all of them. With no story with criteria it answers 422 STORY_WITHOUT_CRITERIA,
+   * read back from the blob so the usual error messages apply.
+   */
+  exportTestCases(projectId: string, options: ExportTestCasesOptions): Observable<DownloadedFile> {
+    const params: Record<string, string> = { format: options.format, language: options.language };
+    if (options.scope === 'APPROVED') params['status'] = 'APPROVED';
+    return this.http
+      .get(`/api/projects/${projectId}/test-cases`, {
+        params,
+        responseType: 'blob',
+        observe: 'response',
+      })
+      .pipe(
+        map((response) => ({
+          blob: response.body as Blob,
+          filename: filenameFromDisposition(
+            response.headers.get('Content-Disposition'),
+            fallbackTestCasesFilename(options.format),
+          ),
+        })),
+        catchError((err: unknown) => readFileBlobError(err)),
+      );
   }
 
   /**

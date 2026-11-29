@@ -18,6 +18,7 @@ import {
   lucideArrowUp,
   lucideArrowUpDown,
   lucideDownload,
+  lucideListChecks,
   lucideFileDown,
   lucideMic,
   lucidePlus,
@@ -60,6 +61,7 @@ import {
 } from '../../components/story-badges/story-badges';
 import { StoryQualityBadge } from '../../components/story-quality/story-quality-badge';
 import { sortByPriority } from './story-sort';
+import { ExportTestCases } from '../../components/export-test-cases/export-test-cases';
 import { ExportRequirementsDocument } from '../../components/export-requirements-document/export-requirements-document';
 import { ShareLinks } from '../../components/share-links/share-links';
 import {
@@ -110,6 +112,7 @@ const COLUMN_SORT: Record<StorySort, SortValue> = {
     HlmInput,
     HlmSkeleton,
     HlmSpinner,
+    ExportTestCases,
     ExportRequirementsDocument,
     ShareLinks,
     TranslocoPipe,
@@ -120,6 +123,7 @@ const COLUMN_SORT: Record<StorySort, SortValue> = {
       lucideArrowUp,
       lucideArrowUpDown,
       lucideDownload,
+      lucideListChecks,
       lucideFileDown,
       lucideMic,
       lucidePlus,
@@ -188,6 +192,18 @@ const COLUMN_SORT: Record<StorySort, SortValue> = {
               <hlm-icon name="lucideUpload" size="15px" />
             }
             {{ 'integrations.push.pushAll' | transloco }}
+          </button>
+          <button
+            *appHasPermission="'STORY_READ'"
+            hlmBtn
+            size="sm"
+            variant="outline"
+            type="button"
+            (click)="testCasesOpen.set(true)"
+            data-testid="stories-export-test-cases"
+          >
+            <hlm-icon name="lucideListChecks" size="15px" />
+            {{ 'testCases.export.action' | transloco }}
           </button>
           <button
             *appHasPermission="'STORY_READ'"
@@ -698,6 +714,7 @@ const COLUMN_SORT: Record<StorySort, SortValue> = {
 
     <!-- Import from Jira: preview picker -->
     <app-share-links [projectId]="projectId()" [(open)]="shareOpen" />
+    <app-export-test-cases [projectId]="projectId()" [(open)]="testCasesOpen" />
     <app-export-requirements-document [projectId]="projectId()" [(open)]="exportOpen" />
 
     <app-modal [(open)]="importOpen">
@@ -818,6 +835,7 @@ export class ProjectStories implements OnInit, OnDestroy {
   // where non-duplicates are selected by default; confirm POSTs the chosen keys.
   protected readonly importOpen = signal(false);
   protected readonly shareOpen = signal(false);
+  protected readonly testCasesOpen = signal(false);
   protected readonly exportOpen = signal(false);
   protected readonly importPreviewing = signal(false);
   protected readonly importing = signal(false);

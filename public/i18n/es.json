@@ -1186,6 +1186,36 @@
     "moment": "Momento de la reunión: {{time}}",
     "notLocated": "No se ubicó en la transcripción"
   },
+  "testCases": {
+    "title": "Casos de prueba",
+    "hint": "Uno por criterio de aceptación, derivado automáticamente. Un punto de partida para que el equipo lo revise, no un plan de pruebas terminado.",
+    "show": "Ver casos de prueba",
+    "hide": "Ocultar",
+    "empty": "Esta historia aún no tiene criterios de aceptación. Agrega criterios primero y los casos de prueba aparecerán aquí.",
+    "loadError": "No se pudieron cargar los casos de prueba.",
+    "preconditions": "Precondiciones",
+    "steps": "Pasos",
+    "expected": "Resultado esperado",
+    "copy": "Copiar caso de prueba",
+    "copied": "Caso de prueba copiado.",
+    "copyFailed": "No se pudo copiar el caso de prueba.",
+    "export": {
+      "action": "Exportar casos de prueba",
+      "title": "Exportar casos de prueba",
+      "description": "Descarga los casos de prueba derivados de los criterios de aceptación de las historias. Son un punto de partida que el equipo revisa.",
+      "format": "Formato",
+      "csv": "CSV",
+      "csvHint": "Una fila por caso de prueba con su historia, para importar en una herramienta de pruebas.",
+      "md": "Markdown",
+      "mdHint": "Para leer y revisar, agrupado por historia.",
+      "scope": "Historias",
+      "scopeAPPROVED": "Solo las historias aprobadas",
+      "scopeALL": "Todas las historias",
+      "submit": "Exportar",
+      "exporting": "Generando…",
+      "done": "Se descargaron los casos de prueba."
+    }
+  },
   "requirementsDocument": {
     "action": "Exportar documento",
     "title": "Exportar documento de requisitos",
@@ -2248,7 +2278,8 @@
     "IMPROVEMENT_PENDING_VALUES": "Quedan valores pendientes ([[ ]]) en la propuesta. Reemplázalos por valores reales antes de aplicarla.",
     "SESSION_NOT_FINISHED": "La sesión aún no terminó. Detén la grabación primero.",
     "TRANSCRIPT_SEGMENT_NOT_FOUND": "Ese fragmento de la transcripción ya no existe.",
-    "NO_APPROVED_STORIES": "Este proyecto aún no tiene historias aprobadas. Aprueba algunas historias para exportar el documento."
+    "NO_APPROVED_STORIES": "Este proyecto aún no tiene historias aprobadas. Aprueba algunas historias para exportar el documento.",
+    "STORY_WITHOUT_CRITERIA": "Ninguna historia tiene criterios de aceptación aún. Agrega criterios primero para obtener casos de prueba."
   },
   "share": {
     "action": "Compartir con el cliente",
