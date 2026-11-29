@@ -25,9 +25,16 @@ import {
 import { HlmIcon, HlmSpinner } from '../../../../shared/ui';
 import { PanelStoryEditor } from '../panel-story-editor/panel-story-editor';
 import { PriorityBadge, StoryStatusBadge } from '../story-badges/story-badges';
+import { SessionCoverage } from '../session-coverage/session-coverage';
 import { StoryQualityBadge } from '../story-quality/story-quality-badge';
 
-export type PanelTab = 'stories' | 'info' | 'glossary' | 'constraints';
+export type PanelTab = 'stories' | 'info' | 'glossary' | 'constraints' | 'coverage';
+
+/** A request to show the coverage of a session in the panel; `at` changes on every request. */
+export interface CoverageRequest {
+  sessionId: string;
+  at: number;
+}
 
 /** Stories tab ordering: by priority (default) or most-recently created. */
 export type StorySort = 'priority' | 'recent';
@@ -53,6 +60,7 @@ const QUICK_VIEW_SIZE = 100;
     HlmSpinner,
     PanelStoryEditor,
     PriorityBadge,
+    SessionCoverage,
     StoryQualityBadge,
     StoryStatusBadge,
     TranslocoPipe,
@@ -96,7 +104,7 @@ const QUICK_VIEW_SIZE = 100;
       </div>
 
       <!-- Filter (not for Info) -->
-      @if (tab() !== 'info') {
+      @if (tab() !== 'info' && tab() !== 'coverage') {
         <div class="border-b border-border p-2">
           <div
             class="flex items-center gap-2 rounded-md border border-input bg-background px-2.5 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-1 focus-within:ring-offset-background"
@@ -314,6 +322,23 @@ const QUICK_VIEW_SIZE = 100;
               </dl>
             }
           }
+          @case ('coverage') {
+            @if (coverageRequest(); as request) {
+              <app-session-coverage
+                [projectId]="projectId()"
+                [sessionId]="request.sessionId"
+                [canGenerate]="canGenerate()"
+                (generated)="store.enqueueSuggestions($event)"
+              />
+            } @else {
+              <p
+                class="p-3 text-center text-xs text-muted-foreground"
+                data-testid="panel-coverage-empty"
+              >
+                {{ 'coverage.pickSession' | transloco }}
+              </p>
+            }
+          }
           @case ('constraints') {
             @if (constraintsState() === 'loading') {
               <div class="flex justify-center py-6"><hlm-spinner class="h-4 w-4" /></div>
@@ -380,8 +405,15 @@ export class SidePanel {
   readonly open = model(false);
   /** Story to scroll to / highlight in the Stories tab (suggestion targets). */
   readonly focusStoryId = model<string | null>(null);
+  /**
+   * Finished session whose coverage the Coverage tab shows. Each request carries a counter so asking again
+   * for the same session still brings the tab back to the front.
+   */
+  readonly coverageRequest = model<CoverageRequest | null>(null);
+  /** Whether the viewer may ask for a story from an uncovered fragment (SESSION_RUN). */
+  readonly canGenerate = input(false);
 
-  protected readonly tabs: PanelTab[] = ['stories', 'info', 'glossary', 'constraints'];
+  protected readonly tabs: PanelTab[] = ['stories', 'info', 'glossary', 'constraints', 'coverage'];
   protected readonly tab = signal<PanelTab>('stories');
   protected readonly query = signal('');
 
@@ -451,6 +483,10 @@ export class SidePanel {
       const tab = this.tab();
       if (tab === 'glossary' && this.glossaryState() === 'idle') this.loadGlossary();
       if (tab === 'constraints' && this.constraintsState() === 'idle') this.loadConstraints();
+    });
+    // A session's coverage was asked for from its header: show the Coverage tab.
+    effect(() => {
+      if (this.coverageRequest()) this.tab.set('coverage');
     });
     // Reset the filter when switching tabs (each tab filters its own list).
     effect(() => {
