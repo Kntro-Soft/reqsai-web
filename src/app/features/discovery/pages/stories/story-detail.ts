@@ -68,6 +68,7 @@ import { OriginBadge, StoryStatusBadge } from '../../components/story-badges/sto
 import { ClientFeedback } from '../../components/client-feedback/client-feedback';
 import { StoryEstimation } from '../../components/story-estimation/story-estimation';
 import { StoryQuality } from '../../components/story-quality/story-quality';
+import { StoryTestCases } from '../../components/story-test-cases/story-test-cases';
 import { StorySources } from '../../components/story-sources/story-sources';
 
 /**
@@ -96,6 +97,7 @@ import { StorySources } from '../../components/story-sources/story-sources';
     StoryQuality,
     StoryEstimation,
     StorySources,
+    StoryTestCases,
     HlmButton,
     HlmIcon,
     HlmInput,
@@ -567,6 +569,13 @@ import { StorySources } from '../../components/story-sources/story-sources';
             }
           </ol>
         </section>
+
+        <!-- Test cases derived from the acceptance criteria (F6). -->
+        <app-story-test-cases
+          [projectId]="projectId()"
+          [storyId]="storyId()"
+          [refreshKey]="qualityVersion()"
+        />
 
         <!-- What the client said through share links (US50). -->
         <app-client-feedback [projectId]="projectId()" [storyId]="storyId()" />

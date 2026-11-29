@@ -1159,6 +1159,22 @@
     "emptyRecord": "Record a session",
     "colQuality": "Quality"
   },
+  "coverage": {
+    "title": "Meeting coverage",
+    "hint": "These fragments were said in the meeting but no story covers them. Generate a draft story or check the transcript.",
+    "summary": "{{covered}} of {{total}} relevant fragments are covered by a story.",
+    "nothingRelevant": "There is nothing relevant to measure in this meeting.",
+    "complete": "Every relevant fragment of this meeting is covered by a story.",
+    "notFinished": "The session must finish before its coverage can be checked.",
+    "loadError": "The coverage could not be loaded.",
+    "generate": "Generate story",
+    "viewInTranscript": "View in the transcript",
+    "generated": "Draft stories added to the review queue: {{count}}.",
+    "alreadyCovered": "The backlog or a pending suggestion already covers this fragment.",
+    "open": "Coverage",
+    "openAria": "See what of this meeting no story covers",
+    "pickSession": "Open the coverage of a finished session from its header."
+  },
   "storySources": {
     "action": "View origin",
     "title": "Story origin",
@@ -1190,6 +1206,51 @@
     "apply": "Apply {{n}} pts",
     "discard": "Discard",
     "applied": "The story now has {{n}} points."
+  },
+  "testCases": {
+    "title": "Test cases",
+    "hint": "One per acceptance criterion, derived automatically. A starting point for the team to review, not a finished test plan.",
+    "show": "Show test cases",
+    "hide": "Hide",
+    "empty": "This story has no acceptance criteria yet. Add criteria first, and the test cases will appear here.",
+    "loadError": "The test cases could not be loaded.",
+    "preconditions": "Preconditions",
+    "steps": "Steps",
+    "expected": "Expected result",
+    "copy": "Copy test case",
+    "copied": "Test case copied.",
+    "copyFailed": "The test case could not be copied.",
+    "export": {
+      "action": "Export test cases",
+      "title": "Export test cases",
+      "description": "Download the test cases derived from the acceptance criteria of the stories. They are a starting point for the team to review.",
+      "format": "Format",
+      "csv": "CSV",
+      "csvHint": "One row per test case with its story, to import into a test tool.",
+      "md": "Markdown",
+      "mdHint": "To read and review, grouped by story.",
+      "scope": "Stories",
+      "scopeAPPROVED": "Approved stories only",
+      "scopeALL": "All the stories",
+      "submit": "Export",
+      "exporting": "Generating…",
+      "done": "The test cases were downloaded."
+    }
+  },
+  "requirementsDocument": {
+    "action": "Export document",
+    "title": "Export requirements document",
+    "description": "Download the approved stories of this project as a requirements document: cover, contents, constraints, glossary and every story with its acceptance criteria and quality score.",
+    "format": "Format",
+    "docx": "Word (.docx)",
+    "docxHint": "Editable, to adjust before sending it.",
+    "pdf": "PDF",
+    "pdfHint": "Ready to share, the layout does not change.",
+    "sources": "Include the meeting origin",
+    "sourcesHint": "Adds, to each story, the quotes of the meeting it comes from.",
+    "export": "Export",
+    "exporting": "Generating…",
+    "done": "The document was downloaded."
   },
   "storyForm": {
     "back": "Back to stories",
@@ -1896,7 +1957,8 @@
       "infoArchitecture": "Architecture",
       "infoStack": "Stack",
       "edit": "Edit",
-      "openStory": "Open story"
+      "openStory": "Open story",
+      "coverage": "Coverage"
     },
     "status": {
       "DRAFT": "Draft",
@@ -2234,7 +2296,11 @@
     "PROJECT_SETUP_STEP_NOT_RETRIABLE": "That step did not fail, so there is nothing to retry.",
     "SETUP_STEP_FAILED": "An unexpected error occurred. Try again.",
     "JIRA_LINK_FAILED": "Jira has to be linked first.",
-    "IMPROVEMENT_PENDING_VALUES": "The proposal still has pending values ([[ ]]). Replace them with real values before applying it."
+    "IMPROVEMENT_PENDING_VALUES": "The proposal still has pending values ([[ ]]). Replace them with real values before applying it.",
+    "SESSION_NOT_FINISHED": "The session has not finished yet. Stop it first.",
+    "TRANSCRIPT_SEGMENT_NOT_FOUND": "That fragment of the transcript no longer exists.",
+    "NO_APPROVED_STORIES": "This project has no approved stories yet. Approve some stories to export the document.",
+    "STORY_WITHOUT_CRITERIA": "No story has acceptance criteria yet. Add criteria first to get test cases."
   },
   "share": {
     "action": "Share with client",
