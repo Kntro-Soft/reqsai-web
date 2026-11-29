@@ -38,6 +38,7 @@ import {
   lucideSendHorizontal,
   lucideSparkles,
   lucideTriangleAlert,
+  lucideFileText,
   lucideUsers,
   lucideX,
 } from '@ng-icons/lucide';
@@ -88,7 +89,9 @@ import { RecordingConsent } from '../../components/recording-consent/recording-c
 import { UploadRecording } from '../../components/upload-recording/upload-recording';
 import { CaptureMenu } from '../../components/capture-menu/capture-menu';
 import { ShareLinks } from '../../components/share-links/share-links';
+import { SessionFollowUp } from '../../components/session-follow-up/session-follow-up';
 import { SidePanel } from '../../components/side-panel/side-panel';
+import { canFollowUp } from '../../data/session-follow-up';
 import { Select, SelectOption } from '../../../../shared/components/select/select';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { DISCOVERY_LANGUAGES } from '../../data/discovery-languages';
@@ -130,6 +133,7 @@ import { HlmButton, HlmIcon, HlmSpinner } from '../../../../shared/ui';
     UploadRecording,
     RecordingConsent,
     CaptureMenu,
+    SessionFollowUp,
     SidePanel,
     SpeakersPanel,
     Select,
@@ -159,6 +163,7 @@ import { HlmButton, HlmIcon, HlmSpinner } from '../../../../shared/ui';
       lucideSendHorizontal,
       lucideSparkles,
       lucideTriangleAlert,
+      lucideFileText,
       lucideUsers,
       lucideX,
     }),
@@ -397,6 +402,20 @@ import { HlmButton, HlmIcon, HlmSpinner } from '../../../../shared/ui';
                         </span>
                         <!-- The recording went past the retention period and was deleted (US69). -->
                         <app-audio-purged-notice [session]="block.session" />
+                        @if (followUpAvailable(block.session.status)) {
+                          <!-- A summary and the open questions to send the client (F5). -->
+                          <button
+                            type="button"
+                            class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs font-medium text-primary transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none max-sm:w-8 max-sm:px-0"
+                            (click)="openFollowUp(block.session.id, block.session.title)"
+                            [attr.aria-label]="'followUp.openAria' | transloco"
+                            [title]="'followUp.openAria' | transloco"
+                            data-testid="follow-up-open"
+                          >
+                            <hlm-icon name="lucideFileText" size="14px" />
+                            <span class="max-sm:hidden">{{ 'followUp.open' | transloco }}</span>
+                          </button>
+                        }
                         @if (block.speakerList.length > 0) {
                           <!-- Who spoke (US40): one chip per diarized voice with its color, name and
                            side; the analyst names them and marks client or team from here. -->
@@ -1251,6 +1270,15 @@ import { HlmButton, HlmIcon, HlmSpinner } from '../../../../shared/ui';
         {{ 'discovery.speakers.close' | transloco }}
       </button>
     </app-modal>
+
+    @if (followUpSession(); as followUpOf) {
+      <app-session-follow-up
+        [projectId]="projectId()"
+        [sessionId]="followUpOf.id"
+        [sessionTitle]="followUpOf.title"
+        [(open)]="followUpOpen"
+      />
+    }
   `,
 })
 export class DiscoveryChat implements OnInit {
@@ -1308,6 +1336,10 @@ export class DiscoveryChat implements OnInit {
   private readonly speakers = inject(SessionSpeakersStore);
   /** Session whose speakers dialog is open (US40), or null. */
   protected readonly speakersSessionId = signal<string | null>(null);
+  /** The session whose follow-up is written, and whether its dialog is open (F5). */
+  protected readonly followUpSession = signal<{ id: string; title: string | null } | null>(null);
+  protected readonly followUpOpen = signal(false);
+  protected readonly followUpAvailable = canFollowUp;
   /** The block of the session whose speakers dialog is open. */
   protected readonly speakersBlock = computed<RenderBlock | null>(() => {
     const id = this.speakersSessionId();
@@ -1882,6 +1914,12 @@ export class DiscoveryChat implements OnInit {
       return;
     }
     this.toast.error(messageForError(err, this.transloco));
+  }
+
+  /** Opens the follow-up of a finished session. */
+  protected openFollowUp(sessionId: string, title: string | null): void {
+    this.followUpSession.set({ id: sessionId, title });
+    this.followUpOpen.set(true);
   }
 
   protected focusStory(storyId: string): void {

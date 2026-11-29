@@ -209,7 +209,8 @@
       "PROJECT_SETUP": "Project setup",
       "DOCUMENT_CLASSIFICATION": "Client documents",
       "EMBEDDINGS": "Similarity search",
-      "OTHER": "Other"
+      "OTHER": "Other",
+      "SESSION_FOLLOW_UP": "Meeting follow-ups"
     }
   },
   "userMenu": {
@@ -1157,6 +1158,20 @@
     "sortedBy": "Sorted by: {{sort}}",
     "emptyRecord": "Record a session",
     "colQuality": "Quality"
+  },
+  "followUp": {
+    "open": "Follow-up",
+    "openAria": "Write the follow-up of this meeting for the client",
+    "title": "Meeting follow-up",
+    "hint": "A draft written from the transcript: edit it before you send it. Nothing is sent from here.",
+    "textLabel": "Follow-up text",
+    "sources": "Where each point comes from ({{count}})",
+    "regenerate": "Write again",
+    "copy": "Copy",
+    "download": "Download .md",
+    "copied": "Follow-up copied.",
+    "copyFailed": "The follow-up could not be copied.",
+    "downloaded": "Follow-up downloaded."
   },
   "storySources": {
     "action": "View origin",
@@ -2213,7 +2228,8 @@
     "PROJECT_SETUP_STEP_NOT_RETRIABLE": "That step did not fail, so there is nothing to retry.",
     "SETUP_STEP_FAILED": "An unexpected error occurred. Try again.",
     "JIRA_LINK_FAILED": "Jira has to be linked first.",
-    "IMPROVEMENT_PENDING_VALUES": "The proposal still has pending values ([[ ]]). Replace them with real values before applying it."
+    "IMPROVEMENT_PENDING_VALUES": "The proposal still has pending values ([[ ]]). Replace them with real values before applying it.",
+    "SESSION_WITHOUT_CONTENT": "This session has no transcript yet, so there is nothing to summarize."
   },
   "share": {
     "action": "Share with client",

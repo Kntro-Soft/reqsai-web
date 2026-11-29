@@ -209,7 +209,8 @@
       "PROJECT_SETUP": "Creación de proyectos",
       "DOCUMENT_CLASSIFICATION": "Documentos del cliente",
       "EMBEDDINGS": "Búsqueda por similitud",
-      "OTHER": "Otros"
+      "OTHER": "Otros",
+      "SESSION_FOLLOW_UP": "Seguimientos de reunión"
     }
   },
   "userMenu": {
@@ -1157,6 +1158,20 @@
     "sortedBy": "Ordenadas por: {{sort}}",
     "emptyRecord": "Grabar una sesión",
     "colQuality": "Calidad"
+  },
+  "followUp": {
+    "open": "Seguimiento",
+    "openAria": "Escribir el seguimiento de esta reunión para el cliente",
+    "title": "Seguimiento de la reunión",
+    "hint": "Un borrador escrito a partir de la transcripción: edítalo antes de enviarlo. Desde aquí no se envía nada.",
+    "textLabel": "Texto del seguimiento",
+    "sources": "De dónde sale cada punto ({{count}})",
+    "regenerate": "Generar de nuevo",
+    "copy": "Copiar",
+    "download": "Descargar .md",
+    "copied": "Seguimiento copiado.",
+    "copyFailed": "No se pudo copiar el seguimiento.",
+    "downloaded": "Seguimiento descargado."
   },
   "storySources": {
     "action": "Ver origen",
@@ -2213,7 +2228,8 @@
     "PROJECT_SETUP_STEP_NOT_RETRIABLE": "Ese paso no falló, no hace falta reintentarlo.",
     "SETUP_STEP_FAILED": "Ocurrió un error inesperado. Inténtalo de nuevo.",
     "JIRA_LINK_FAILED": "Primero hay que vincular Jira.",
-    "IMPROVEMENT_PENDING_VALUES": "Quedan valores pendientes ([[ ]]) en la propuesta. Reemplázalos por valores reales antes de aplicarla."
+    "IMPROVEMENT_PENDING_VALUES": "Quedan valores pendientes ([[ ]]) en la propuesta. Reemplázalos por valores reales antes de aplicarla.",
+    "SESSION_WITHOUT_CONTENT": "Esta sesión aún no tiene transcripción, así que no hay nada que resumir."
   },
   "share": {
     "action": "Compartir con el cliente",
