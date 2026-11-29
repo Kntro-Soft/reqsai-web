@@ -66,6 +66,7 @@ import { ApplyStoryImprovementResponse } from '../../data/story-improvement.mode
 import { reviewTargets } from './story-review.helpers';
 import { OriginBadge, StoryStatusBadge } from '../../components/story-badges/story-badges';
 import { ClientFeedback } from '../../components/client-feedback/client-feedback';
+import { StoryEstimation } from '../../components/story-estimation/story-estimation';
 import { StoryQuality } from '../../components/story-quality/story-quality';
 import { StoryTestCases } from '../../components/story-test-cases/story-test-cases';
 import { StorySources } from '../../components/story-sources/story-sources';
@@ -94,6 +95,7 @@ import { StorySources } from '../../components/story-sources/story-sources';
     StoryStatusBadge,
     ClientFeedback,
     StoryQuality,
+    StoryEstimation,
     StorySources,
     StoryTestCases,
     HlmButton,
@@ -410,6 +412,13 @@ import { StorySources } from '../../components/story-sources/story-sources';
                 formControlName="storyPoints"
               />
             </div>
+            <app-story-estimation
+              *appHasPermission="'STORY_WRITE'"
+              [projectId]="projectId()"
+              [storyId]="storyId()"
+              [story]="story()"
+              (applied)="onEstimateApplied($event)"
+            />
             <div class="ml-auto flex items-center gap-3">
               @if (form.dirty) {
                 <span class="text-xs font-medium text-pending" data-testid="story-unsaved">
@@ -750,6 +759,13 @@ export class StoryDetail implements OnInit {
    * full reload. The quality card already shows the quality that came with it. When the answer does not carry
    * the persisted criteria (with their ids) the story is read again quietly.
    */
+  /** The analyst applied the AI's suggested points: only the points change, so edits still unsaved are kept. */
+  protected onEstimateApplied(updated: UserStoryResponse): void {
+    this.story.update((current) => ({ ...(current ?? updated), ...updated }));
+    this.form.controls.storyPoints.setValue(updated.storyPoints);
+    this.qualityVersion.update((v) => v + 1);
+  }
+
   protected onImproved(applied: ApplyStoryImprovementResponse): void {
     const criteria = applied.story.acceptanceCriteria;
     if (Array.isArray(criteria) && criteria.every((c) => 'id' in c)) {

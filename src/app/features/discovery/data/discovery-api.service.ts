@@ -44,6 +44,7 @@ import {
 } from './file-download';
 import { fallbackTestCasesFilename } from './test-cases';
 import { ExportTestCasesOptions, StoryTestCasesResponse } from './test-cases.models';
+import { StoryEstimateResponse } from './story-estimation.models';
 import { StorySourcesResponse } from './story-sources.models';
 
 /**
@@ -328,6 +329,18 @@ export class DiscoveryApiService {
         })),
         catchError((err: unknown) => readFileBlobError(err)),
       );
+  }
+
+  /**
+   * The story points the AI suggests for a story, with the reason and the similar estimated stories it was
+   * calibrated against (POST /stories/{id}/estimate, F2). Nothing is stored: the story keeps its points until
+   * the analyst applies the value. Consumes the AI allowance (402 AI_QUOTA_EXCEEDED when spent).
+   */
+  estimateStory(projectId: string, storyId: string): Observable<StoryEstimateResponse> {
+    return this.http.post<StoryEstimateResponse>(
+      `/api/projects/${projectId}/stories/${storyId}/estimate`,
+      null,
+    );
   }
 
   /**

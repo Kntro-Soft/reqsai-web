@@ -209,7 +209,8 @@
       "PROJECT_SETUP": "Project setup",
       "DOCUMENT_CLASSIFICATION": "Client documents",
       "EMBEDDINGS": "Similarity search",
-      "OTHER": "Other"
+      "OTHER": "Other",
+      "STORY_ESTIMATION": "Story estimates"
     }
   },
   "userMenu": {
@@ -1185,6 +1186,26 @@
     "sessionGone": "Deleted session",
     "moment": "Moment of the meeting: {{time}}",
     "notLocated": "Not located in the transcript"
+  },
+  "estimation": {
+    "action": "Estimate with AI",
+    "title": "Suggested estimate",
+    "points": "{{n}} pts",
+    "current": "Now: {{n}} pts",
+    "confidence": {
+      "LOW": "Low confidence",
+      "MEDIUM": "Medium confidence",
+      "HIGH": "High confidence"
+    },
+    "lowNoReferences": "Low confidence: the project has no similar story with points yet, so this estimate is based on the story alone.",
+    "lowConfidence": "Low confidence: take this value with caution and check it against the team's own references.",
+    "split": "This story is big (13 points or more). Consider splitting it into smaller stories before planning it.",
+    "references": "Similar stories already estimated",
+    "noReferences": "None: the project has no similar story with points yet.",
+    "teamDecides": "It is only a suggestion: the team decides the value, as in Planning Poker. The story does not change until you apply it.",
+    "apply": "Apply {{n}} pts",
+    "discard": "Discard",
+    "applied": "The story now has {{n}} points."
   },
   "testCases": {
     "title": "Test cases",
