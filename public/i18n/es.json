@@ -209,7 +209,10 @@
       "PROJECT_SETUP": "Creación de proyectos",
       "DOCUMENT_CLASSIFICATION": "Documentos del cliente",
       "EMBEDDINGS": "Búsqueda por similitud",
-      "OTHER": "Otros"
+      "OTHER": "Otros",
+      "STORY_ESTIMATION": "Estimaciones de historias",
+      "STORY_CONFLICTS": "Conflictos entre historias",
+      "SESSION_FOLLOW_UP": "Seguimientos de reunión"
     }
   },
   "userMenu": {
@@ -1158,6 +1161,36 @@
     "emptyRecord": "Grabar una sesión",
     "colQuality": "Calidad"
   },
+  "followUp": {
+    "open": "Seguimiento",
+    "openAria": "Escribir el seguimiento de esta reunión para el cliente",
+    "title": "Seguimiento de la reunión",
+    "hint": "Un borrador escrito a partir de la transcripción: edítalo antes de enviarlo. Desde aquí no se envía nada.",
+    "textLabel": "Texto del seguimiento",
+    "sources": "De dónde sale cada punto ({{count}})",
+    "regenerate": "Generar de nuevo",
+    "copy": "Copiar",
+    "download": "Descargar .md",
+    "copied": "Seguimiento copiado.",
+    "copyFailed": "No se pudo copiar el seguimiento.",
+    "downloaded": "Seguimiento descargado."
+  },
+  "coverage": {
+    "title": "Cobertura de la reunión",
+    "hint": "Estos fragmentos se dijeron en la reunión y ninguna historia los cubre. Genera una historia en borrador o revisa la transcripción.",
+    "summary": "{{covered}} de {{total}} fragmentos relevantes están cubiertos por una historia.",
+    "nothingRelevant": "No hay nada relevante que medir en esta reunión.",
+    "complete": "Todos los fragmentos relevantes de esta reunión están cubiertos por una historia.",
+    "notFinished": "La sesión debe terminar antes de revisar su cobertura.",
+    "loadError": "No se pudo cargar la cobertura.",
+    "generate": "Generar historia",
+    "viewInTranscript": "Ver en la transcripción",
+    "generated": "Historias en borrador agregadas a la cola de revisión: {{count}}.",
+    "alreadyCovered": "El backlog o una sugerencia pendiente ya cubre este fragmento.",
+    "open": "Cobertura",
+    "openAria": "Ver qué de esta reunión no cubre ninguna historia",
+    "pickSession": "Abre la cobertura de una sesión terminada desde su encabezado."
+  },
   "storySources": {
     "action": "Ver origen",
     "title": "Origen de la historia",
@@ -1169,6 +1202,94 @@
     "sessionGone": "Sesión eliminada",
     "moment": "Momento de la reunión: {{time}}",
     "notLocated": "No se ubicó en la transcripción"
+  },
+  "conflicts": {
+    "title": "Posibles conflictos",
+    "hint": "Compara esta historia con las 5 más parecidas del backlog para encontrar duplicados y contradicciones. Solo informa: aún puedes aprobarla.",
+    "review": "Revisar",
+    "reviewAgain": "Revisar de nuevo",
+    "noSimilar": "No se encontraron conflictos: el backlog no tiene historias parecidas a esta.",
+    "none": "No se encontraron conflictos. Se compararon {{count}} historias parecidas y ninguna duplica ni contradice a esta.",
+    "related": "Relacionadas y compatibles",
+    "unrelated": "{{count}} historias parecidas no tienen relación con esta.",
+    "similarity": "{{percent}} % de parecido",
+    "decision": "La decisión es tuya: resuelve el conflicto o aprueba la historia de todos modos.",
+    "relation": {
+      "DUPLICADA": "Duplicada",
+      "CONTRADICTORIA": "Contradictoria",
+      "COMPLEMENTARIA": "Complementaria",
+      "SIN_RELACION": "Sin relación"
+    }
+  },
+  "estimation": {
+    "action": "Estimar con IA",
+    "title": "Estimación sugerida",
+    "points": "{{n}} pts",
+    "current": "Ahora: {{n}} pts",
+    "confidence": {
+      "LOW": "Confianza baja",
+      "MEDIUM": "Confianza media",
+      "HIGH": "Confianza alta"
+    },
+    "lowNoReferences": "Confianza baja: el proyecto aún no tiene historias parecidas con puntos, así que esta estimación se basa solo en la historia.",
+    "lowConfidence": "Confianza baja: toma este valor con cautela y contrástalo con las referencias del equipo.",
+    "split": "Esta historia es grande (13 puntos o más). Considera dividirla en historias más pequeñas antes de planificarla.",
+    "references": "Historias parecidas ya estimadas",
+    "noReferences": "Ninguna: el proyecto aún no tiene historias parecidas con puntos.",
+    "teamDecides": "Es solo una sugerencia: el equipo decide el valor, como en el Planning Poker. La historia no cambia hasta que la apliques.",
+    "apply": "Aplicar {{n}} pts",
+    "discard": "Descartar",
+    "applied": "La historia ahora tiene {{n}} puntos."
+  },
+  "testCases": {
+    "title": "Casos de prueba",
+    "hint": "Uno por criterio de aceptación, derivado automáticamente. Un punto de partida para que el equipo lo revise, no un plan de pruebas terminado.",
+    "show": "Ver casos de prueba",
+    "hide": "Ocultar",
+    "empty": "Esta historia aún no tiene criterios de aceptación. Agrega criterios primero y los casos de prueba aparecerán aquí.",
+    "loadError": "No se pudieron cargar los casos de prueba.",
+    "preconditions": "Precondiciones",
+    "steps": "Pasos",
+    "expected": "Resultado esperado",
+    "copy": "Copiar caso de prueba",
+    "copied": "Caso de prueba copiado.",
+    "copyFailed": "No se pudo copiar el caso de prueba.",
+    "export": {
+      "action": "Exportar casos de prueba",
+      "title": "Exportar casos de prueba",
+      "description": "Descarga los casos de prueba derivados de los criterios de aceptación de las historias. Son un punto de partida que el equipo revisa.",
+      "format": "Formato",
+      "csv": "CSV",
+      "csvHint": "Una fila por caso de prueba con su historia, para importar en una herramienta de pruebas.",
+      "md": "Markdown",
+      "mdHint": "Para leer y revisar, agrupado por historia.",
+      "scope": "Historias",
+      "scopeAPPROVED": "Solo las historias aprobadas",
+      "scopeALL": "Todas las historias",
+      "submit": "Exportar",
+      "exporting": "Generando…",
+      "done": "Se descargaron los casos de prueba."
+    }
+  },
+  "requirementsDocument": {
+    "action": "Exportar documento",
+    "title": "Exportar documento de requisitos",
+    "description": "Descarga las historias aprobadas de este proyecto como un documento de requisitos: portada, contenido, restricciones, glosario y cada historia con sus criterios de aceptación y su puntaje de calidad.",
+    "format": "Formato",
+    "docx": "Word (.docx)",
+    "docxHint": "Editable, para ajustarlo antes de enviarlo.",
+    "pdf": "PDF",
+    "pdfHint": "Listo para compartir, el diseño no cambia.",
+    "template": "Estructura",
+    "template_standard": "Estándar",
+    "template_standardHint": "Portada, contenido, contexto y las historias por prioridad.",
+    "template_iso29148": "ISO/IEC/IEEE 29148",
+    "template_iso29148Hint": "Secciones numeradas de la norma: introducción, descripción general, requisitos específicos, verificación y trazabilidad.",
+    "sources": "Incluir el origen en la reunión",
+    "sourcesHint": "Agrega, a cada historia, las citas de la reunión de donde salió.",
+    "export": "Exportar",
+    "exporting": "Generando…",
+    "done": "Se descargó el documento."
   },
   "storyForm": {
     "back": "Volver a historias",
@@ -1875,7 +1996,8 @@
       "infoArchitecture": "Arquitectura",
       "infoStack": "Tecnologías",
       "edit": "Editar",
-      "openStory": "Abrir historia"
+      "openStory": "Abrir historia",
+      "coverage": "Cobertura"
     },
     "status": {
       "DRAFT": "Borrador",
@@ -2213,7 +2335,12 @@
     "PROJECT_SETUP_STEP_NOT_RETRIABLE": "Ese paso no falló, no hace falta reintentarlo.",
     "SETUP_STEP_FAILED": "Ocurrió un error inesperado. Inténtalo de nuevo.",
     "JIRA_LINK_FAILED": "Primero hay que vincular Jira.",
-    "IMPROVEMENT_PENDING_VALUES": "Quedan valores pendientes ([[ ]]) en la propuesta. Reemplázalos por valores reales antes de aplicarla."
+    "IMPROVEMENT_PENDING_VALUES": "Quedan valores pendientes ([[ ]]) en la propuesta. Reemplázalos por valores reales antes de aplicarla.",
+    "SESSION_NOT_FINISHED": "La sesión aún no terminó. Detén la grabación primero.",
+    "TRANSCRIPT_SEGMENT_NOT_FOUND": "Ese fragmento de la transcripción ya no existe.",
+    "NO_APPROVED_STORIES": "Este proyecto aún no tiene historias aprobadas. Aprueba algunas historias para exportar el documento.",
+    "STORY_WITHOUT_CRITERIA": "Ninguna historia tiene criterios de aceptación aún. Agrega criterios primero para obtener casos de prueba.",
+    "SESSION_WITHOUT_CONTENT": "Esta sesión aún no tiene transcripción, así que no hay nada que resumir."
   },
   "share": {
     "action": "Compartir con el cliente",

@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, catchError, map } from 'rxjs';
 import {
   AcceptSuggestionRequest,
   AcceptanceCriterionRequest,
@@ -34,6 +34,19 @@ import {
   StoryImprovementResponse,
 } from './story-improvement.models';
 import { StoryQualityResponse } from './story-quality.models';
+import { DownloadedDocument, RequirementsDocumentOptions } from './requirements-document.models';
+import { documentFilename, readBlobError } from './requirements-document';
+import { SessionCoverageResponse } from './session-coverage.models';
+import {
+  DownloadedFile,
+  filenameFromDisposition,
+  readBlobError as readFileBlobError,
+} from './file-download';
+import { fallbackTestCasesFilename } from './test-cases';
+import { ExportTestCasesOptions, StoryTestCasesResponse } from './test-cases.models';
+import { StoryEstimateResponse } from './story-estimation.models';
+import { StoryConflictsResponse } from './story-conflicts.models';
+import { SessionFollowUpResponse } from './session-follow-up.models';
 import { StorySourcesResponse } from './story-sources.models';
 
 /**
@@ -227,6 +240,133 @@ export class DiscoveryApiService {
   getStorySources(projectId: string, storyId: string): Observable<StorySourcesResponse> {
     return this.http.get<StorySourcesResponse>(
       `/api/projects/${projectId}/stories/${storyId}/sources`,
+    );
+  }
+
+  /**
+   * The approved stories of the project as a requirements document in Word or PDF
+   * (GET /projects/{id}/requirements-document, F1). Answers the file; a project without approved stories answers
+   * 422 NO_APPROVED_STORIES, read back from the blob so the usual error messages apply.
+   */
+  exportRequirementsDocument(
+    projectId: string,
+    options: RequirementsDocumentOptions,
+  ): Observable<DownloadedDocument> {
+    return this.http
+      .get(`/api/projects/${projectId}/requirements-document`, {
+        params: {
+          format: options.format,
+          template: options.template,
+          includeSources: options.includeSources,
+          language: options.language,
+        },
+        responseType: 'blob',
+        observe: 'response',
+      })
+      .pipe(
+        map((response) => ({
+          blob: response.body as Blob,
+          filename: documentFilename(response.headers.get('Content-Disposition'), options.format),
+        })),
+        catchError((err: unknown) => readBlobError(err)),
+      );
+  }
+
+  /**
+   * What of a finished meeting no story covers: the covered share and the relevant segments without a
+   * story (GET /sessions/{id}/coverage, F4). A session still being captured answers 422 SESSION_NOT_FINISHED.
+   */
+  getSessionCoverage(projectId: string, sessionId: string): Observable<SessionCoverageResponse> {
+    return this.http.get<SessionCoverageResponse>(
+      `/api/projects/${projectId}/sessions/${sessionId}/coverage`,
+    );
+  }
+
+  /**
+   * Asks the AI for a draft story from one uncovered segment (POST /sessions/{id}/coverage/segments/{n}/story).
+   * The suggestions come back pending in the session's review tray; an empty list means the backlog already
+   * covers it. Consumes the AI allowance (402 AI_QUOTA_EXCEEDED when spent).
+   */
+  generateStoryFromSegment(
+    projectId: string,
+    sessionId: string,
+    sequence: number,
+  ): Observable<SuggestionResponse[]> {
+    return this.http.post<SuggestionResponse[]>(
+      `/api/projects/${projectId}/sessions/${sessionId}/coverage/segments/${sequence}/story`,
+      null,
+    );
+  }
+
+  /**
+   * The test cases derived from the acceptance criteria of a story, one per criterion
+   * (GET /stories/{id}/test-cases, F6). A story without criteria answers 422 STORY_WITHOUT_CRITERIA.
+   */
+  getStoryTestCases(projectId: string, storyId: string): Observable<StoryTestCasesResponse> {
+    return this.http.get<StoryTestCasesResponse>(
+      `/api/projects/${projectId}/stories/${storyId}/test-cases`,
+    );
+  }
+
+  /**
+   * The test cases of the project's stories as a CSV or Markdown file (GET /projects/{id}/test-cases, F6),
+   * of the approved stories or all of them. With no story with criteria it answers 422 STORY_WITHOUT_CRITERIA,
+   * read back from the blob so the usual error messages apply.
+   */
+  exportTestCases(projectId: string, options: ExportTestCasesOptions): Observable<DownloadedFile> {
+    const params: Record<string, string> = { format: options.format, language: options.language };
+    if (options.scope === 'APPROVED') params['status'] = 'APPROVED';
+    return this.http
+      .get(`/api/projects/${projectId}/test-cases`, {
+        params,
+        responseType: 'blob',
+        observe: 'response',
+      })
+      .pipe(
+        map((response) => ({
+          blob: response.body as Blob,
+          filename: filenameFromDisposition(
+            response.headers.get('Content-Disposition'),
+            fallbackTestCasesFilename(options.format),
+          ),
+        })),
+        catchError((err: unknown) => readFileBlobError(err)),
+      );
+  }
+
+  /**
+   * The story points the AI suggests for a story, with the reason and the similar estimated stories it was
+   * calibrated against (POST /stories/{id}/estimate, F2). Nothing is stored: the story keeps its points until
+   * the analyst applies the value. Consumes the AI allowance (402 AI_QUOTA_EXCEEDED when spent).
+   */
+  estimateStory(projectId: string, storyId: string): Observable<StoryEstimateResponse> {
+    return this.http.post<StoryEstimateResponse>(
+      `/api/projects/${projectId}/stories/${storyId}/estimate`,
+      null,
+    );
+  }
+
+  /**
+   * Compares a story with the up to 5 stories of the backlog most like it and says whether each duplicates,
+   * contradicts or complements it (POST /stories/{id}/conflicts, F3). Nothing is stored and nothing is blocked.
+   * Consumes the AI allowance when there is something to compare (402 AI_QUOTA_EXCEEDED when spent).
+   */
+  detectStoryConflicts(projectId: string, storyId: string): Observable<StoryConflictsResponse> {
+    return this.http.post<StoryConflictsResponse>(
+      `/api/projects/${projectId}/stories/${storyId}/conflicts`,
+      null,
+    );
+  }
+
+  /**
+   * The follow-up of a meeting the AI wrote: a summary, the decisions and the open questions for the client, in
+   * the language of the session (POST /sessions/{id}/follow-up, F5). Nothing is stored or sent. A session without
+   * a transcript answers 422 SESSION_WITHOUT_CONTENT; consumes the AI allowance (402 AI_QUOTA_EXCEEDED when spent).
+   */
+  getSessionFollowUp(projectId: string, sessionId: string): Observable<SessionFollowUpResponse> {
+    return this.http.post<SessionFollowUpResponse>(
+      `/api/projects/${projectId}/sessions/${sessionId}/follow-up`,
+      null,
     );
   }
 
