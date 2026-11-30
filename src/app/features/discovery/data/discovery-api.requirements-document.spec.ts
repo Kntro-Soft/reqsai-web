@@ -23,7 +23,12 @@ describe('DiscoveryApiService requirements document', () => {
   it('GETs the document as a blob with the format, the sources option and the language', () => {
     let result: DownloadedDocument | undefined;
     api
-      .exportRequirementsDocument('proj-1', { format: 'pdf', includeSources: true, language: 'en' })
+      .exportRequirementsDocument('proj-1', {
+        format: 'pdf',
+        template: 'iso29148',
+        includeSources: true,
+        language: 'en',
+      })
       .subscribe((d) => (result = d));
 
     const req = http.expectOne(
@@ -31,6 +36,7 @@ describe('DiscoveryApiService requirements document', () => {
     );
     expect(req.request.responseType).toBe('blob');
     expect(req.request.params.get('format')).toBe('pdf');
+    expect(req.request.params.get('template')).toBe('iso29148');
     expect(req.request.params.get('includeSources')).toBe('true');
     expect(req.request.params.get('language')).toBe('en');
     req.flush(new Blob(['%PDF-']), {
@@ -46,6 +52,7 @@ describe('DiscoveryApiService requirements document', () => {
     api
       .exportRequirementsDocument('proj-1', {
         format: 'docx',
+        template: 'standard',
         includeSources: false,
         language: 'es',
       })
