@@ -20,6 +20,11 @@ const EN = {
     docxHint: 'Editable.',
     pdf: 'PDF',
     pdfHint: 'Ready to share.',
+    template: 'Layout',
+    template_standard: 'Standard',
+    template_standardHint: 'Cover and stories.',
+    template_iso29148: 'ISO/IEC/IEEE 29148',
+    template_iso29148Hint: 'Numbered sections.',
     sources: 'Include the meeting origin',
     sourcesHint: 'Adds quotes.',
     export: 'Export',
@@ -66,6 +71,34 @@ describe('ExportRequirementsDocument', () => {
   });
 
   afterEach(() => http.verify());
+
+  it('shows the layouts, with the standard one chosen', () => {
+    expect(byId('export-template')).not.toBeNull();
+    expect((byId('export-template-standard') as HTMLInputElement).checked).toBe(true);
+    expect((byId('export-template-iso29148') as HTMLInputElement).checked).toBe(false);
+    expect(byId('export-template')!.textContent).toContain('ISO/IEC/IEEE 29148');
+  });
+
+  it('Given the standard layout, when Export is pressed, then it asks for template=standard', () => {
+    submit();
+
+    const req = exportRequest();
+    expect(req.request.params.get('template')).toBe('standard');
+    req.flush(new Blob(['x']));
+  });
+
+  it('Given the ISO layout, when Export is pressed, then it asks for template=iso29148', () => {
+    (byId('export-template-iso29148') as HTMLInputElement).click();
+    fixture.detectChanges();
+    expect((byId('export-template-standard') as HTMLInputElement).checked).toBe(false);
+
+    submit();
+
+    const req = exportRequest();
+    expect(req.request.params.get('template')).toBe('iso29148');
+    expect(req.request.params.get('format')).toBe('docx');
+    req.flush(new Blob(['x']));
+  });
 
   it('shows the formats, with Word chosen, and the sources option off', () => {
     expect(byId('export-document')).not.toBeNull();

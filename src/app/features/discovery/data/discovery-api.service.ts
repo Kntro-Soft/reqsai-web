@@ -256,6 +256,7 @@ export class DiscoveryApiService {
       .get(`/api/projects/${projectId}/requirements-document`, {
         params: {
           format: options.format,
+          template: options.template,
           includeSources: options.includeSources,
           language: options.language,
         },

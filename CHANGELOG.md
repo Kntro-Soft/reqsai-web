@@ -9,6 +9,9 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (ISO/IEC/IEEE 29148 template — `feature/161-iso-29148-template`, #161)
+- The "Export document" dialog has a layout choice: Standard (cover, contents, context and the stories by priority) or ISO/IEC/IEEE 29148 (the numbered sections of the standard: introduction, overall description, specific requirements, verification and traceability). It is sent as the `template` parameter of the requirements document endpoint. Texts in Spanish and English.
+
 ### Added (Session coverage — `feature/149-session-coverage-tab`, #149)
 - A "Cobertura" button in the header of every finished session (stopped, completed or failed) opens a new "Cobertura" tab in the side panel: a bar with the percentage of the meeting that stories cover, and the list of relevant fragments no story covers, each with its minute, speaker, a link to its place in the transcript and, for members who can run sessions, a "Generar historia" button. The draft stories it raises arrive as pending suggestions in the decision queue; when the backlog already covers the fragment it says so. A session still being captured answers that it must finish first. Texts in Spanish and English.
 

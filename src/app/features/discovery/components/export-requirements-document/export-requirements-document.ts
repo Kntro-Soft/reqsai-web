@@ -11,7 +11,10 @@ import { provideIcons } from '@ng-icons/core';
 import { lucideCircleAlert, lucideFileDown } from '@ng-icons/lucide';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { DiscoveryApiService } from '../../data/discovery-api.service';
-import { RequirementsDocumentFormat } from '../../data/requirements-document.models';
+import {
+  RequirementsDocumentFormat,
+  RequirementsDocumentTemplate,
+} from '../../data/requirements-document.models';
 import { documentLanguage, saveFile } from '../../data/requirements-document';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { ToastService } from '../../../../shared/toast/toast.service';
@@ -20,7 +23,7 @@ import { HlmButton, HlmIcon, HlmSpinner } from '../../../../shared/ui';
 
 /**
  * "Exportar documento" (F1): the approved stories of the project as a requirements document in Word or PDF. The
- * analyst picks the format and whether each story carries the quotes of the meetings it comes from; while the file
+ * analyst picks the format, the layout (the standard one or the sections of ISO/IEC/IEEE 29148) and whether each story carries the quotes of the meetings it comes from; while the file
  * is made the button shows a spinner, and on success the browser downloads it and the dialog closes. A project
  * without approved stories, or any other failure, is explained in the dialog and nothing is downloaded.
  */
@@ -58,6 +61,35 @@ import { HlmButton, HlmIcon, HlmSpinner } from '../../../../shared/ui';
                 <span class="font-medium">{{ 'requirementsDocument.' + option | transloco }}</span>
                 <span class="text-xs text-muted-foreground">{{
                   'requirementsDocument.' + option + 'Hint' | transloco
+                }}</span>
+              </span>
+            </label>
+          }
+        </fieldset>
+
+        <fieldset class="flex flex-col gap-2" data-testid="export-template">
+          <legend class="mb-1 text-sm text-foreground">
+            {{ 'requirementsDocument.template' | transloco }}
+          </legend>
+          @for (option of templates; track option) {
+            <label
+              class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border p-3 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary/5"
+            >
+              <input
+                type="radio"
+                name="export-template"
+                class="mt-1"
+                [checked]="template() === option"
+                [disabled]="busy()"
+                (change)="template.set(option)"
+                [attr.data-testid]="'export-template-' + option"
+              />
+              <span class="flex flex-col">
+                <span class="font-medium">{{
+                  'requirementsDocument.template_' + option | transloco
+                }}</span>
+                <span class="text-xs text-muted-foreground">{{
+                  'requirementsDocument.template_' + option + 'Hint' | transloco
                 }}</span>
               </span>
             </label>
@@ -139,6 +171,8 @@ export class ExportRequirementsDocument {
 
   protected readonly formats: RequirementsDocumentFormat[] = ['docx', 'pdf'];
   protected readonly format = signal<RequirementsDocumentFormat>('docx');
+  protected readonly templates: RequirementsDocumentTemplate[] = ['standard', 'iso29148'];
+  protected readonly template = signal<RequirementsDocumentTemplate>('standard');
   protected readonly includeSources = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -157,6 +191,7 @@ export class ExportRequirementsDocument {
     this.api
       .exportRequirementsDocument(this.projectId(), {
         format: this.format(),
+        template: this.template(),
         includeSources: this.includeSources(),
         language: documentLanguage(this.transloco.getActiveLang()),
       })
