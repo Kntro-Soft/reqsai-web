@@ -9,6 +9,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-11-29
+
 ### Added (ISO/IEC/IEEE 29148 template — `feature/161-iso-29148-template`, #161)
 - The "Export document" dialog has a layout choice: Standard (cover, contents, context and the stories by priority) or ISO/IEC/IEEE 29148 (the numbered sections of the standard: introduction, overall description, specific requirements, verification and traceability). It is sent as the `template` parameter of the requirements document endpoint. Texts in Spanish and English.
 
