@@ -31,6 +31,8 @@ follows [Semantic Versioning](https://semver.org/).
 ### Added (Session follow-up — `feature/159-session-follow-up`, #159)
 - A "Seguimiento" button in the header of every finished session (stopped, completed or failed) opens a dialog with the follow-up of the meeting for the client, written by the AI from the transcript in the language of the session: an editable text with the summary, what was agreed and the open questions. Below it, a collapsible list shows the fragment of the transcript each point rests on (kept out of the text). "Copiar" copies the text as edited, "Descargar .md" saves it as a Markdown file named after the session, and "Generar de nuevo" writes it again. Nothing is sent from the app. A session without a transcript says there is nothing to summarize, and with the AI allowance spent the dialog says so. The usage page names the new `SESSION_FOLLOW_UP` feature. Texts in Spanish and English.
 
+## [1.8.0] - 2026-11-18
+
 ### Added (Improve a story with AI — `feature/142-improve-story-with-ai`, #142)
 - A "Mejorar con IA" button in the story quality card (members who can write stories, while some characteristic is unmet) asks the AI for an improved version of the story and opens a "Propuesta de mejora" dialog: the score before and the expected one, what was fixed, and each field (title, role, action, benefit and every criterion) side by side, before and after, with the changed ones highlighted.
 - The proposed text is editable. Values the AI could not know appear as `[[...]]` markers with a hint, and Apply stays disabled, with the reason, until every marker has a real value. Apply saves the story and updates the page and the quality card without reloading; Discard closes the dialog and changes nothing.
